@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Reuses the app's existing header mark (magnifying-glass + key) at
+       favicon/app-icon scale. Colors are literal hex, not CSS custom
+       properties, because externally-loaded SVG icons can't see the
+       page's tokens.css. Keep the coral (ff4d2e) and dark background
+       (0d0d12) in sync with tokens.css if the palette ever changes. -->
+  <rect width="64" height="64" rx="14" fill="#0d0d12"/>
+  <circle cx="27" cy="27" r="10" fill="none" stroke="#ff4d2e" stroke-width="4.5"/>
+  <circle cx="27" cy="27" r="4.5" fill="#ff4d2e" opacity="0.55"/>
+  <line x1="35" y1="35" x2="48" y2="48" stroke="#ff4d2e" stroke-width="5" stroke-linecap="round"/>
+  <line x1="42" y1="42" x2="42" y2="48" stroke="#ff4d2e" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="45.5" y1="38.5" x2="48" y2="48" stroke="#ff4d2e" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

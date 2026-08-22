@@ -1,0 +1,260 @@
+/* ── RESET & BASE ────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--s-8) var(--s-4);
+  transition: background var(--t-slow), color var(--t-slow);
+  overflow-x: hidden;
+}
+
+/* ── PRELOADER ───────────────────────────── */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--ink-950);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  transition: opacity 0.5s var(--ease-smooth);
+}
+
+#preloader.fade-out { opacity: 0; pointer-events: none; }
+
+.preloader-logo {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--ink-50);
+  letter-spacing: -0.02em;
+}
+
+.preloader-logo span {
+  color: var(--coral);
+}
+
+.preloader-bar {
+  width: 120px;
+  height: 2px;
+  background: var(--ink-700);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--coral);
+  border-radius: var(--r-full);
+  animation: preload-fill 0.9s var(--ease-smooth) forwards;
+}
+
+/* ── MAIN CARD ───────────────────────────── */
+.card {
+  width: min(100%, 580px);
+  background: var(--bg-card);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg), var(--shadow-inset);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow var(--t-slow), background var(--t-slow), border-color var(--t-slow);
+}
+
+/* ── APP HEADER ──────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-5) var(--s-6);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+  transition: background var(--t-slow), border-color var(--t-slow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.logo-icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+}
+
+.logo-text {
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  transition: color var(--t-slow);
+}
+
+.logo-text em {
+  color: var(--coral);
+  font-style: normal;
+}
+
+.logo-badge {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  color: var(--ink-950);
+  background: var(--coral);
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  letter-spacing: 0.04em;
+  margin-left: var(--s-1);
+}
+
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ── TAGLINE ─────────────────────────────── */
+.tagline-wrap {
+  padding: var(--s-5) var(--s-6) 0;
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-weight: var(--fw-light);
+  letter-spacing: 0.01em;
+}
+
+/* ── TABS NAV ────────────────────────────── */
+.tabs-nav {
+  display: flex;
+  gap: var(--s-1);
+  padding: var(--s-4) var(--s-6) 0;
+}
+
+/* ── TAB PANELS ──────────────────────────── */
+.tab-panel {
+  display: none;
+  padding: var(--s-5) var(--s-6);
+  animation: panel-in 0.28s var(--ease-out) both;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* ── FOOTER ──────────────────────────────── */
+.app-footer {
+  padding: var(--s-4) var(--s-6);
+  border-top: 1px solid var(--border);
+  background: var(--bg-raised);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  transition: background var(--t-slow), border-color var(--t-slow);
+}
+
+.app-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.app-footer a:hover {
+  color: var(--coral);
+}
+
+.app-footer .footer-sep {
+  color: var(--border);
+}
+
+.footer-main-link {
+  color: var(--coral) !important;
+  font-weight: var(--fw-semibold);
+}
+
+
+.footer-status-cluster {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.footer-local-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: var(--fs-2xs);
+}
+
+.footer-local-badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--positive);
+  flex-shrink: 0;
+}
+
+
+.net-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.net-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--neutral-status);
+  transition: background var(--t-base);
+}
+
+.net-status[data-state="online"] .net-dot {
+  background: var(--positive);
+}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media (max-width: 480px) {
+  body { padding: 0; }
+  .card { border-radius: 0; min-height: 100dvh; }
+  .tabs-nav { padding: var(--s-3) var(--s-4) 0; overflow-x: auto; }
+  .tab-panel { padding: var(--s-4); }
+  .app-header { padding: var(--s-4); }  
+  .footer-local-badge { display: none; }
+}

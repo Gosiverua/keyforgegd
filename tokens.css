@@ -1,0 +1,137 @@
+/* ── TOKENS ──────────────────────────────── */
+:root {
+  /* Ink palette */
+  --ink-950: #060608;
+  --ink-900: #0d0d12;
+  --ink-800: #131318;
+  --ink-700: #1c1c24;
+  --ink-600: #26262f;
+  --ink-500: #3a3a47;
+  --ink-400: #5c5c6e;
+  --ink-300: #8888a0;
+  --ink-200: #b0b0c4;
+  --ink-100: #d4d4e0;
+  --ink-50:  #f0f0f5;
+
+  /* Coral accent */
+  --coral:      #ff4d2e;
+  --coral-glow: rgba(255, 77, 46, 0.28);
+  --coral-pale: rgba(255, 77, 46, 0.08);
+  --coral-mid:  rgba(255, 77, 46, 0.14);
+
+  /* Silver */
+  --silver:     #c8c8d8;
+  --silver-pale: rgba(200, 200, 216, 0.1);
+
+  /* Character-class DNA colors */
+  --dna-upper:  #ff4d2e;
+  --dna-lower:  #c8c8d8;
+  --dna-digit:  #00d4ff;
+  --dna-symbol: #ffd166;
+  --dna-other:  #5c5c6e;
+
+  /* Strength colors */
+  --s0: #ff3333;
+  --s1: #ff7722;
+  --s2: #ffcc00;
+  --s3: #88cc00;
+  --s4: #00cc88;
+  --s5: #00eeff;
+
+  /* Status semantics — aliased onto the palette above instead of new hex
+     values, so badges, copy-confirm state, and the online/offline
+     indicator all read from one source of truth. */
+  --positive:       var(--s4);      /* success / copied / online */
+  --neutral-status: var(--ink-400); /* informational, non-alarming states */
+
+  /* Semantic tokens — dark mode default */
+  --bg:             var(--ink-950);
+  --bg-raised:      var(--ink-900);
+  --bg-card:        var(--ink-800);
+  --bg-input:       var(--ink-700);
+  --bg-input-hover: var(--ink-600);
+  --border:         var(--ink-600);
+  --border-subtle:  var(--ink-700);
+  --text-primary:   var(--ink-50);
+  --text-secondary: var(--ink-200);
+  --text-muted:     var(--ink-400);
+  --accent:         var(--coral);
+  --accent-glow:    var(--coral-glow);
+  --accent-pale:    var(--coral-pale);
+  --accent-mid:     var(--coral-mid);
+
+  
+  --font-ui:   'Avenir Next', 'Century Gothic', 'Segoe UI Semibold', ui-sans-serif, system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --fs-2xs: 0.65rem;
+  --fs-xs:  0.75rem;
+  --fs-sm:  0.875rem;
+  --fs-base: 1rem;
+  --fs-md:  1.125rem;
+  --fs-lg:  1.375rem;
+  --fs-xl:  1.75rem;
+  --fs-2xl: 2.25rem;
+
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extrabold:800;
+
+  --lh-relaxed: 1.65;
+
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+
+  /* Radius */
+  --r-sm:   0.375rem;
+  --r-md:   0.75rem;
+  --r-lg:   1.125rem;
+  --r-xl:   1.5rem;
+  --r-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.35);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.45);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.55);
+  --shadow-glow: 0 0 28px var(--coral-glow);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.04);
+
+  /* Transition */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:    cubic-bezier(0.0,  0,    0.2,  1);
+  --ease-smooth: cubic-bezier(0.4,  0,    0.2,  1);
+  --t-fast:  120ms var(--ease-out);
+  --t-base:  220ms var(--ease-out);
+  --t-slow:  380ms var(--ease-smooth);
+}
+
+/* ── LIGHT THEME ─────────────────────────── */
+[data-theme="light"] {
+  --bg:             #f2f2f8;
+  --bg-raised:      #fafafd;
+  --bg-card:        #ffffff;
+  --bg-input:       #f0f0f8;
+  --bg-input-hover: #e8e8f2;
+  --border:         #dcdcec;
+  --border-subtle:  #e6e6f2;
+  --text-primary:   #0d0d12;
+  --text-secondary: #3a3a47;
+  --text-muted:     #8888a0;
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.14);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.8);
+  --silver-pale: rgba(200,200,216,0.25);
+}

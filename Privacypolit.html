@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="KeyForge Privacy Policy — 100% client-side. No data collection. No cookies. No telemetry. No third-party requests.">
+  <link rel="canonical" href="https://keyforgegd.vercel.app/Privacypolit.html">
+  <title>Privacy Policy — KeyForge</title>
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="#0d0d12">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafd">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="topbar">
+      <a href="index.html" class="back-link">← Back to KeyForge</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+    </div>
+
+    <article class="card" role="main">
+      <header class="card-header">
+        <h1>Privacy Policy</h1>
+        <a href="https://github.com/Gosiverua/keyforgegd" target="_blank" rel="noopener noreferrer" class="github-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          Source code ↗
+        </a>
+        <p>We guarantee complete non-interference with your data.</p>
+        <span class="badge">Zero Data Policy</span>
+      </header>
+
+      <div class="content">
+
+        <div class="section">
+          <div class="section-title">1. No data collection</div>
+          <p>All service functions run exclusively on your device using the browser's built-in
+            <code>crypto.getRandomValues()</code> API.
+            We do not collect, process, or store any personal information whatsoever.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">2. No cookies or accounts</div>
+          <p>KeyForge sets zero cookies and has no accounts, sign-in, or user profiles. The only
+            browser storage used is <code>localStorage</code>, holding a single value: your
+            dark/light theme preference. No tracking or analytics identifiers exist anywhere
+            in the app.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">3. No telemetry</div>
+          <p>No monitoring of user activity occurs. Zero information about your interactions —
+             what you generate, which settings you choose, when you use the app — is
+             transmitted anywhere. Every password you generate stays in your browser only.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">4. Fully client-side, works offline</div>
+          <p>KeyForge has no backend server; no request is ever processed remotely. As of this
+             version, the app also no longer loads any third-party fonts — typography is now
+             served entirely from this same origin, so loading the page makes zero requests to
+             any other domain. A service worker caches the app for offline use after your first
+             visit, so it keeps working without a connection.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">5. Clipboard handling</div>
+          <p>Copying a generated value places it on your system clipboard like any normal copy
+             action, and automatically clears it (overwrites it with an empty string) 25
+             seconds later, so it doesn't sit there indefinitely for other apps to read. If you
+             copy something else in that window, it gets cleared at the same mark too — paste
+             what you need promptly. The "Clear everything" button in the header wipes every
+             generated value and the clipboard immediately, whenever you want a clean slate.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">6. Cryptographic security</div>
+          <p>All randomness is sourced from <code>crypto.getRandomValues()</code>, the browser's
+             cryptographically secure pseudo-random number generator (CSPRNG) — the same source
+             used by TLS and other security-critical systems. Raw output is reduced to the
+             needed range with rejection sampling rather than a naive modulo, so every
+             character position is drawn from a genuinely uniform distribution. The site also
+             ships a strict Content-Security-Policy with no exceptions for inline scripts or
+             styles.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">7. Policy updates</div>
+          <p>We reserve the right to update this policy. All changes will be published on
+            this page. The date of last update is shown in the footer.</p>
+        </div>
+
+      </div>
+
+      <footer class="card-footer">
+        <span>Last updated: <strong>August 2026</strong></span>
+        <span>KeyForge by <a href="https://gosiverdev.vercel.app/" target="_blank" rel="noopener noreferrer">GD ↗</a></span>
+      </footer>
+    </article>
+  </div>
+
+  <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KeyForge — Anti-Bruteforce Password Generator</title>
+
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- SEO -->
+  <meta name="description"   content="KeyForge: cryptographically secure password generator with anti-bruteforce guards, entropy DNA visualization, and the unique Phonetic Shield mode. 100% local — zero telemetry.">
+  <meta name="keywords"      content="password generator, secure password, anti-bruteforce, entropy, passphrase, phonetic password, cryptographic, online security">
+  <meta name="author"        content="GD — gosiverdev.vercel.app">
+  <meta name="robots"        content="index, follow">
+  <link rel="canonical"      href="https://keyforgegd.vercel.app">
+  <meta name="google-site-verification" content="vGFe0Bb8mZ9GQ2D7JF4jmOA1BxvJwxPJKokFJr7Kc7s">
+  <!-- Open Graph -->
+  <meta property="og:title"       content="KeyForge — Anti-Bruteforce Password Generator">
+  <meta property="og:description" content="Elastic settings. Real entropy. Phonetic Shield. 100% client-side.">
+  <meta property="og:url"         content="https://keyforgegd.vercel.app">
+  <meta property="og:type"        content="website">
+
+  <!-- Icons / PWA -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="#0d0d12">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafd">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "KeyForge",
+    "url": "https://keyforgegd.vercel.app",
+    "description": "Anti-bruteforce password generator with entropy visualization and Phonetic Shield.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0" }
+  }
+  </script>
+
+  <!-- Styles — no external fonts: everything below is self-hosted with
+       system-font fallbacks (see tokens.css), so the page makes zero
+       third-party network requests. -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+
+<!-- ── PRELOADER ─────────────────────────────── -->
+<div id="preloader">
+  <div class="preloader-logo">Key<span>Forge</span></div>
+  <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+</div>
+
+<!-- ── MAIN CARD ──────────────────────────────── -->
+<main class="card" role="main">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="7" stroke="var(--coral)" stroke-width="2" fill="none"/>
+        <circle cx="11" cy="11" r="3" fill="var(--coral)" opacity="0.5"/>
+        <line x1="16" y1="16" x2="25" y2="25" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="21" y1="21" x2="21" y2="25" stroke="var(--coral)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="24" y1="19" x2="25" y2="25" stroke="var(--coral)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Key<em>Forge</em></span>
+      <span class="logo-badge">GD</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="panicClear" type="button" aria-label="Clear all generated values and clipboard" title="Clear everything">⌫</button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+    </div>
+  </header>
+
+  <!-- Tagline -->
+  <div class="tagline-wrap">
+    <p class="tagline">Cryptographically secure · Anti-bruteforce guards · 100% local</p>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="tabs-nav" role="tablist" aria-label="Generator modes">
+    <button class="tab-btn active" type="button" data-tab="password" role="tab" aria-selected="true">Password</button>
+    <button class="tab-btn" type="button" data-tab="passphrase" role="tab" aria-selected="false">Passphrase</button>
+    <button class="tab-btn" type="button" data-tab="pin" role="tab" aria-selected="false">PIN</button>
+    <button class="tab-btn" type="button" data-tab="phonetic" role="tab" aria-selected="false">
+      Phonetic Shield<span class="tab-badge">✦</span>
+    </button>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       TAB 1 — PASSWORD
+  ════════════════════════════════════════════ -->
+  <section class="tab-panel active" id="panel-password" role="tabpanel">
+
+    <!-- Output -->
+    <div class="output-section">
+      <div class="output-wrapper">
+        <input type="text" id="password-output" class="output-field" readonly
+          aria-label="Generated password" title="Click to copy" placeholder="Click Generate…"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+        <div class="output-actions">
+          <button class="icon-btn" id="refresh-password" type="button" aria-label="Regenerate password" title="Regenerate (Ctrl+Enter)">↻</button>
+          <button class="icon-btn" id="copy-password"    type="button" aria-label="Copy password"       title="Copy">⧉</button>
+        </div>
+      </div>
+
+      <!-- Entropy DNA -->
+      <div class="entropy-dna" id="dna-password" aria-hidden="true"></div>
+      <div class="dna-legend" id="dna-legend-password"></div>
+
+      <!-- Strength meter -->
+      <div class="strength-block">
+        <div class="strength-row">
+          <span class="strength-label" id="strength-label-password">—</span>
+          <div class="strength-stats">
+            <span class="entropy-bits" id="entropy-bits-password">0 bits</span>
+            <span class="crack-time"   id="crack-time-password">—</span>
+          </div>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" id="strength-fill-password"></div>
+        </div>
+      </div>
+      <p class="sec-note guard-note" id="guard-note-password" hidden>Some anti-pattern rules were relaxed to satisfy this length/minimum combination.</p>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings">
+
+      <!-- Length -->
+      <div class="setting-group">
+        <div class="range-row">
+          <span class="range-label">Length</span>
+          <span class="range-value" id="length-val">16</span>
+        </div>
+        <input type="range" class="slider" id="length"
+          min="8" max="128" value="16" step="1"
+          data-value-id="length-val" aria-label="Password length">
+        <div class="range-marks">
+          <span>8</span><span>32</span><span>64</span><span>128</span>
+        </div>
+      </div>
+
+      <!-- Character classes -->
+      <div class="setting-group">
+        <span class="group-label">Character classes</span>
+        <div class="checkbox-grid">
+          <label class="check-item">
+            <input type="checkbox" id="use-upper" checked>
+            <span class="check-box"></span>
+            <span>Uppercase A–Z</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="use-lower" checked>
+            <span class="check-box"></span>
+            <span>Lowercase a–z</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="use-digits" checked>
+            <span class="check-box"></span>
+            <span>Digits 0–9</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="use-symbols" checked>
+            <span class="check-box"></span>
+            <span>Symbols !@#…</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Anti-bruteforce guards -->
+      <div class="setting-group">
+        <span class="group-label">Anti-bruteforce guards</span>
+        <div class="checkbox-grid">
+          <label class="check-item">
+            <input type="checkbox" id="no-ambiguous" checked>
+            <span class="check-box"></span>
+            <span>Exclude ambiguous 0O1lI</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="no-sequential" checked>
+            <span class="check-box"></span>
+            <span>Block keyboard walks</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="no-repeating">
+            <span class="check-box"></span>
+            <span>No consecutive repeats</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="no-dict-frag" checked>
+            <span class="check-box"></span>
+            <span>Block weak fragments</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Minimum counts (collapsible) -->
+      <div class="setting-group">
+        <button class="collapsible-trigger" type="button" data-target="min-counts-body">
+          Minimum character counts
+          <span class="collapse-arrow">▾</span>
+        </button>
+        <div class="collapsible-body" id="min-counts-body">
+          <div class="mini-grid">
+            <label>Min uppercase
+              <input type="number" id="min-upper" value="1" min="0" max="20">
+            </label>
+            <label>Min lowercase
+              <input type="number" id="min-lower" value="1" min="0" max="20">
+            </label>
+            <label>Min digits
+              <input type="number" id="min-digits" value="1" min="0" max="20">
+            </label>
+            <label>Min symbols
+              <input type="number" id="min-symbols" value="1" min="0" max="20">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom character sets (collapsible) -->
+      <div class="setting-group">
+        <button class="collapsible-trigger" type="button" data-target="custom-chars-body">
+          Custom character sets
+          <span class="collapse-arrow">▾</span>
+        </button>
+        <div class="collapsible-body" id="custom-chars-body">
+          <div class="text-input-group">
+            <label for="symbol-set">Symbol pool</label>
+            <input type="text" class="text-input" id="symbol-set"
+              value="!@#$%^&*()_+-=[]{}|;:,.<>?/~" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="text-input-group">
+            <label for="custom-exclude">Exclude characters</label>
+            <input type="text" class="text-input" id="custom-exclude" placeholder="e.g.  @ # &" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="text-input-group">
+            <label for="custom-include">Force include (guarantee ≥1 each)</label>
+            <input type="text" class="text-input" id="custom-include" placeholder="e.g.  @ #" autocomplete="off" spellcheck="false">
+            <p class="sec-note">Only characters already in the pool will be included.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /settings -->
+
+    <button class="generate-btn" type="button" id="gen-password">
+      <span class="btn-shimmer"></span>
+      Generate Password
+    </button>
+    <p class="sec-note sec-note--centered">
+      Uses <code>crypto.getRandomValues()</code> — Ctrl+Enter to regenerate
+    </p>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       TAB 2 — PASSPHRASE
+  ════════════════════════════════════════════ -->
+  <section class="tab-panel" id="panel-passphrase" role="tabpanel">
+
+    <div class="output-section">
+      <div class="output-wrapper">
+        <input type="text" id="passphrase-output" class="output-field" readonly
+          aria-label="Generated passphrase" title="Click to copy" placeholder="Click Generate…"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+        <div class="output-actions">
+          <button class="icon-btn" id="refresh-passphrase" type="button" aria-label="Regenerate passphrase" title="Regenerate">↻</button>
+          <button class="icon-btn" id="copy-passphrase"    type="button" aria-label="Copy passphrase"       title="Copy">⧉</button>
+        </div>
+      </div>
+      <div class="entropy-dna" id="dna-passphrase" aria-hidden="true"></div>
+      <div class="strength-block">
+        <div class="strength-row">
+          <span class="strength-label" id="strength-label-passphrase">—</span>
+          <div class="strength-stats">
+            <span class="entropy-bits" id="entropy-bits-passphrase">0 bits</span>
+            <span class="crack-time"   id="crack-time-passphrase">—</span>
+          </div>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" id="strength-fill-passphrase"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings">
+
+      <!-- Word count -->
+      <div class="setting-group">
+        <div class="range-row">
+          <span class="range-label">Word count</span>
+          <span class="range-value" id="word-count-val">5</span>
+        </div>
+        <input type="range" class="slider" id="word-count"
+          min="3" max="10" value="5" step="1"
+          data-value-id="word-count-val" aria-label="Word count">
+        <div class="range-marks">
+          <span>3</span><span>5</span><span>8</span><span>10</span>
+        </div>
+      </div>
+
+      <!-- Separator -->
+      <div class="setting-group">
+        <span class="group-label">Separator</span>
+        <div class="separator-chips">
+          <button class="sep-chip active" type="button" data-sep="-">— Dash</button>
+          <button class="sep-chip"        type="button" data-sep=".">· Dot</button>
+          <button class="sep-chip"        type="button" data-sep=" ">⎵ Space</button>
+          <button class="sep-chip"        type="button" data-sep="_">_ Under</button>
+          <button class="sep-chip"        type="button" data-sep="#"># Hash</button>
+          <button class="sep-chip"        type="button" data-sep="">∅ None</button>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="setting-group">
+        <span class="group-label">Options</span>
+        <div class="checkbox-grid">
+          <label class="check-item">
+            <input type="checkbox" id="phrase-capitalize" checked>
+            <span class="check-box"></span>
+            <span>Capitalize words</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="phrase-numbers" checked>
+            <span class="check-box"></span>
+            <span>Append 2-digit number</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="phrase-symbols" checked>
+            <span class="check-box"></span>
+            <span>Append symbol</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="phrase-leet">
+            <span class="check-box"></span>
+            <span>Leet substitution (a→@ e→3)</span>
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="generate-btn" type="button" id="gen-passphrase">
+      <span class="btn-shimmer"></span>
+      Generate Passphrase
+    </button>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       TAB 3 — PIN
+  ════════════════════════════════════════════ -->
+  <section class="tab-panel" id="panel-pin" role="tabpanel">
+
+    <div class="output-section">
+      <div class="output-wrapper">
+        <input type="text" id="pin-output" class="output-field" readonly
+          aria-label="Generated PIN" title="Click to copy" placeholder="——"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+        <div class="output-actions">
+          <button class="icon-btn" id="refresh-pin" type="button" aria-label="Regenerate PIN" title="Regenerate">↻</button>
+          <button class="icon-btn" id="copy-pin"    type="button" aria-label="Copy PIN"       title="Copy">⧉</button>
+        </div>
+      </div>
+      <div class="strength-block">
+        <div class="strength-row">
+          <span class="strength-label" id="strength-label-pin">—</span>
+          <div class="strength-stats">
+            <span class="entropy-bits" id="entropy-bits-pin">0 bits</span>
+            <span class="crack-time"   id="crack-time-pin">—</span>
+          </div>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" id="strength-fill-pin"></div>
+        </div>
+      </div>
+      <p class="sec-note guard-note" id="guard-note-pin" hidden>Some anti-pattern rules were relaxed to satisfy this length combination.</p>
+    </div>
+
+    <div class="settings">
+      <div class="setting-group">
+        <div class="range-row">
+          <span class="range-label">PIN length</span>
+          <span class="range-value" id="pin-length-val">6</span>
+        </div>
+        <input type="range" class="slider" id="pin-length"
+          min="4" max="20" value="6" step="1"
+          data-value-id="pin-length-val" aria-label="PIN length">
+        <div class="range-marks">
+          <span>4</span><span>8</span><span>14</span><span>20</span>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="group-label">Security rules</span>
+        <div class="checkbox-grid">
+          <label class="check-item">
+            <input type="checkbox" id="pin-no-repeat">
+            <span class="check-box"></span>
+            <span>No repeating digits</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="pin-no-seq" checked>
+            <span class="check-box"></span>
+            <span>Block sequences (1234, 9876)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="pin-no-pattern" checked>
+            <span class="check-box"></span>
+            <span>Block common patterns</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <button class="generate-btn" type="button" id="gen-pin">
+      <span class="btn-shimmer"></span>
+      Generate PIN
+    </button>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       TAB 4 — PHONETIC SHIELD (UNIQUE FEATURE)
+  ════════════════════════════════════════════ -->
+  <section class="tab-panel" id="panel-phonetic" role="tabpanel">
+
+    <!-- Feature explanation -->
+    <div class="feature-intro">
+      <p class="lh-base">
+        <strong>Phonetic Shield</strong> builds passwords from pronounceable syllable groups,
+        then weaves in high-entropy characters between them. You get a password you can
+        actually say aloud and remember — yet it resists dictionary, bruteforce, and
+        pattern-based attacks. Rare in password generators. Genuinely useful.
+      </p>
+    </div>
+
+    <div class="output-section">
+      <div class="output-wrapper">
+        <input type="text" id="phonetic-output" class="output-field" readonly
+          aria-label="Generated phonetic password" title="Click to copy" placeholder="Click Generate…"
+          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
+        <div class="output-actions">
+          <button class="icon-btn" id="refresh-phonetic" type="button" aria-label="Regenerate phonetic password" title="Regenerate">↻</button>
+          <button class="icon-btn" id="copy-phonetic"    type="button" aria-label="Copy phonetic password"       title="Copy">⧉</button>
+        </div>
+      </div>
+
+      <!-- Pronunciation guide -->
+      <div id="phonetic-guide" aria-live="polite"></div>
+
+      <!-- Entropy DNA -->
+      <div class="entropy-dna" id="dna-phonetic" aria-hidden="true"></div>
+
+      <!-- Strength -->
+      <div class="strength-block">
+        <div class="strength-row">
+          <span class="strength-label" id="strength-label-phonetic">—</span>
+          <div class="strength-stats">
+            <span class="entropy-bits" id="entropy-bits-phonetic">0 bits</span>
+            <span class="crack-time"   id="crack-time-phonetic">—</span>
+          </div>
+        </div>
+        <div class="strength-track">
+          <div class="strength-fill" id="strength-fill-phonetic"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings">
+
+      <!-- Syllable count -->
+      <div class="setting-group">
+        <div class="range-row">
+          <span class="range-label">Syllable groups</span>
+          <span class="range-value" id="syllable-count-val">3</span>
+        </div>
+        <input type="range" class="slider" id="syllable-count"
+          min="2" max="6" value="3" step="1"
+          data-value-id="syllable-count-val" aria-label="Syllable count">
+        <div class="range-marks">
+          <span>2</span><span>3</span><span>5</span><span>6</span>
+        </div>
+      </div>
+
+      <!-- Entropy injection level -->
+      <div class="setting-group">
+        <span class="group-label">Entropy injection</span>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="entropy-level" value="light">
+            <span>Light — 1 symbol between syllables</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="entropy-level" value="medium" checked>
+            <span>Medium — symbol + digit (recommended)</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="entropy-level" value="heavy">
+            <span>Heavy — 3 chars between (maximum entropy)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="setting-group">
+        <div class="checkbox-grid">
+          <label class="check-item">
+            <input type="checkbox" id="phonetic-caps" checked>
+            <span class="check-box"></span>
+            <span>Capitalize syllables</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="phonetic-show-guide" checked>
+            <span class="check-box"></span>
+            <span>Show pronunciation guide</span>
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="generate-btn" type="button" id="gen-phonetic">
+      <span class="btn-shimmer"></span>
+      Generate Phonetic Shield
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span>KeyForge by <a href="https://gosiverdev.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-main-link">GD ↗</a></span>
+    <span class="footer-sep">·</span>
+    <a href="Privacypolit.html" target="_blank" rel="noopener">Privacy Policy</a>
+    <div class="footer-status-cluster">
+      <span class="footer-local-badge">Local only · Zero telemetry</span>
+      <span class="net-status" id="netStatus" data-state="online" role="status" aria-live="polite" title="KeyForge works fully offline — nothing is ever sent over the network, in either state">
+        <span class="net-dot" aria-hidden="true"></span>
+        <span id="netStatusText">Online</span>
+      </span>
+    </div>
+  </footer>
+
+</main>
+
+
+<script src="theme.js"></script>
+<script src="pasgen.js"></script>
+<script src="entropy.js"></script>
+<script src="ui.js"></script>
+
+</body>
+</html>
